@@ -1,4 +1,4 @@
-Description: Gets the latest version of carafe from Github releases, and normalises the version.
+Description: Gets the latest version of carafe from Github releases.
 Identifier: com.github.jc0b.download.carafe
 MinimumVersion: "2.3"
 
@@ -12,22 +12,6 @@ Process:
       asset_regex: "%NAME%.pkg"
       sort_by_highest_tag_names: true
       release_id: "latest"
-
-  - Processor: com.github.homebysix.FindAndReplace/FindAndReplace
-    Arguments:
-      find: v
-      input_string: "%version%"
-      replace: ""
-
-  - Processor: com.github.homebysix.FindAndReplace/FindAndReplace
-    Arguments:
-      find: -beta
-      input_string: "%version%"
-      replace: "b"
-
-  - Processor: com.github.rtrouton.SharedProcessors/VariablePlaceholder
-    Arguments:
-      version: "%output_string%"
 
   - Processor: URLDownloader
     Arguments:
